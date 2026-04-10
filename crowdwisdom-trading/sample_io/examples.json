@@ -1,0 +1,86 @@
+{
+  "examples": [
+    {
+      "description": "Sentiment query on a specific stock",
+      "request": {"endpoint": "POST /chat", "body": {"session_id": "s1", "message": "What is the sentiment on RELIANCE?"}},
+      "response": {
+        "session_id": "s1",
+        "answer": "RELIANCE is overwhelmingly bullish based on 8 recent creator videos. [1] Trading Chanakya notes a clean breakout above 2900 on strong volume. [2] Booming Bulls highlights improving refining margins. Target cited by most creators: 3100.",
+        "citations": [
+          {"channel_name": "Trading Chanakya", "video_title": "RELIANCE Breakout", "video_url": "https://yt.com/watch?v=rel1&t=185", "timestamp_sec": 185, "timestamp_label": "3:05", "chunk_text": "Reliance broken out of 2900 on strong volumes. Next target 3100."},
+          {"channel_name": "Booming Bulls", "video_title": "Top 5 Stocks Apr 2026", "video_url": "https://yt.com/watch?v=rel2&t=423", "timestamp_sec": 423, "timestamp_label": "7:03", "chunk_text": "Refining margins improved significantly. Very positive for Reliance."}
+        ],
+        "tickers_mentioned": ["RELIANCE"],
+        "recommendation": null
+      }
+    },
+    {
+      "description": "Why are people bullish on HDFC Bank",
+      "request": {"endpoint": "POST /chat", "body": {"session_id": "s2", "message": "Why are people bullish on HDFC Bank?"}},
+      "response": {
+        "session_id": "s2",
+        "answer": "Creators are bullish on HDFC Bank for three reasons: [1] NIM recovery (up 10bps post-merger), [2] attractive valuation at 2.1x book vs historical 3.5x, and [3] stable asset quality with NPA at 1.2%. A large domestic mutual fund also bought 12 lakh shares in yesterday's bulk deals.",
+        "citations": [
+          {"channel_name": "SOIC Finance", "video_title": "HDFC Bank Deep Dive Q4 FY26", "video_url": "https://yt.com/watch?v=hdf1&t=540", "timestamp_sec": 540, "timestamp_label": "9:00", "chunk_text": "NIM recovering, up 10bps sequentially. Key post-merger concern resolving."},
+          {"channel_name": "Vivek Bajaj", "video_title": "Banking Sector Outlook", "video_url": "https://yt.com/watch?v=hdf2&t=1230", "timestamp_sec": 1230, "timestamp_label": "20:30", "chunk_text": "At 2.1x book HDFC Bank is at a historic discount."}
+        ],
+        "tickers_mentioned": ["HDFCBANK"],
+        "recommendation": null
+      }
+    },
+    {
+      "description": "FII activity query",
+      "request": {"endpoint": "POST /chat", "body": {"session_id": "s3", "message": "What are FIIs doing in the last 24 hours?"}},
+      "response": {
+        "session_id": "s3",
+        "answer": "Based on today's NSE bulk & block deals: FIIs are net buyers in TCS and INFY (IT accumulation) and net sellers in ADANIENT — 3 block deals totalling ~420 crore. [1] P R Sundar noted FII flows turned positive for the first time in 3 weeks.",
+        "citations": [
+          {"channel_name": "P R Sundar", "video_title": "Market Wrap 7 Apr 2026", "video_url": "https://yt.com/watch?v=prs1&t=124", "timestamp_sec": 124, "timestamp_label": "2:04", "chunk_text": "FII flows turned positive for first time in 3 weeks."}
+        ],
+        "tickers_mentioned": ["TCS", "INFY", "ADANIENT"],
+        "recommendation": null
+      }
+    },
+    {
+      "description": "Trade recommendation",
+      "request": {"endpoint": "POST /chat", "body": {"session_id": "s4", "message": "Should I buy TCS today?"}},
+      "response": {
+        "session_id": "s4",
+        "answer": "Based on 5 creator videos: 4 bullish, 1 neutral (avg score +0.65). [1] MarketGurukul sees a cup-and-handle targeting 4250. [2] Trade with Trend cites Q4 beat of 3% and 8% revenue guidance.\n\nCrowd-sourced setup: Entry 3950-3980 | SL 3890 | T1 4100 | T2 4250 | R:R 1:2.5\n\n⚠️ DISCLAIMER: This is crowd-sourced sentiment, not financial advice. Consult a SEBI-registered advisor.",
+        "citations": [
+          {"channel_name": "MarketGurukul", "video_title": "TCS Cup & Handle", "video_url": "https://yt.com/watch?v=tcs1&t=380", "timestamp_sec": 380, "timestamp_label": "6:20", "chunk_text": "TCS cup and handle on weekly. Breakout above 4050 targets 4250."},
+          {"channel_name": "Trade with Trend", "video_title": "IT Post Q4", "video_url": "https://yt.com/watch?v=tcs2&t=720", "timestamp_sec": 720, "timestamp_label": "12:00", "chunk_text": "TCS beat Q4 by 3% and guided 8% revenue growth."}
+        ],
+        "tickers_mentioned": ["TCS"],
+        "recommendation": "Cautiously bullish — wait for pullback to 3960."
+      }
+    },
+    {
+      "description": "GET /sentiment/{ticker}",
+      "request": {"endpoint": "GET /sentiment/NIFTY50"},
+      "response": {
+        "ticker": "NIFTY50",
+        "overall_sentiment": "bullish",
+        "bullish_count": 34, "bearish_count": 12, "neutral_count": 8,
+        "avg_score": 0.42, "total_mentions": 54
+      }
+    },
+    {
+      "description": "GET /deals",
+      "request": {"endpoint": "GET /deals"},
+      "response": {
+        "as_of": "2026-04-07T09:31:00", "total": 3,
+        "deals": [
+          {"deal_type": "bulk", "symbol": "RELIANCE", "company_name": "Reliance Industries", "client_name": "MORGAN STANLEY", "buy_sell": "BUY", "quantity": 500000, "price": 2947.5, "exchange": "NSE", "trade_date": "07-04-2026"},
+          {"deal_type": "block", "symbol": "ADANIENT", "company_name": "Adani Enterprises", "client_name": "SOCIETE GENERALE", "buy_sell": "SELL", "quantity": 1200000, "price": 2310.0, "exchange": "NSE", "trade_date": "07-04-2026"},
+          {"deal_type": "bulk", "symbol": "HDFCBANK", "company_name": "HDFC Bank", "client_name": "HDFC MUTUAL FUND", "buy_sell": "BUY", "quantity": 1200000, "price": 1640.25, "exchange": "NSE", "trade_date": "07-04-2026"}
+        ]
+      }
+    },
+    {
+      "description": "POST /feedback",
+      "request": {"endpoint": "POST /feedback", "body": {"session_id": "s1", "rating": "thumbs_down", "comment": "Mentioned wrong ticker", "question": "RELIANCE sentiment?", "answer": "RELIANCE and WIPRO are both bullish..."}},
+      "response": {"status": "saved", "id": 7}
+    }
+  ]
+}
